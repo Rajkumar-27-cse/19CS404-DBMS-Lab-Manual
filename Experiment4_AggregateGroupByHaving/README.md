@@ -1,3 +1,4 @@
+
 # Experiment 4: Aggregate Functions, Group By and Having Clause
 
 ## AIM
@@ -38,103 +39,148 @@ HAVING condition;
 
 **Question 1**
 --
-How many patients are covered by each insurance company?
+**How many patients are there in each city?**
 
-Sample table:Insurance Table
+**Sample table:** Patients Table
 
-name               type
------------------  ----------
-InsuranceID        INTEGER
-PatientID          INTEGER
-InsuranceCompany   TEXT
-PolicyNumber       TEXT
-PolicyHolder       TEXT
-ValidityPeriod     TEXT
+<img width="1076" height="161" alt="image" src="https://github.com/user-attachments/assets/1bf7238c-55bf-4432-aa66-8cb6c9965073" />
 
-```sql
-SELECT InsuranceCompany, COUNT(DISTINCT PatientID) AS TotalPatients
-FROM Insurance
-GROUP BY InsuranceCompany 
-ORDER BY InsuranceCompany;
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>Address     TotalPatients
+----------  -------------
+Berlin      3
+Chicago     4
+Mexico      3</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT Address,COUNT(*) AS TotalPatients FROM Patients GROUP BY Address ORDER BY Address;
 ```
 
 **Output:**
 
-<img width="837" height="762" alt="image" src="https://github.com/user-attachments/assets/ef4f3d0d-de04-468b-b0d7-bd6770608997" />
+<img width="657" height="412" alt="image" src="https://github.com/user-attachments/assets/2fda427a-f094-4f6e-b4b5-ea1ca8e6d1fa" />
 
 
 **Question 2**
 ---
-How many doctors specialize in each medical specialty?
+**How many medical records does each doctor have?**
 
-Sample table:Doctors Table
+**Sample table:** MedicalRecords Table
 
+<img width="1089" height="164" alt="image" src="https://github.com/user-attachments/assets/d32c95e6-8ccb-4280-bbff-9ad91a04bbb5" />
 
+**For example:**
 
-For example:
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>DoctorID    TotalRecords
+----------  ------------
+3           4
+5           1
+6           1
+7           1
+8           3</pre></td>
+</tr>
+</table>
 
-Result
-Specialty          TotalDocto
------------------  ----------
-Gastroenterology   1
-Neurology          1
-Obstetrics         3
-Ophthalmology      1
-Orthopedics        1
-Pediatrics         2
-Urology            1
-
-
-```sql
-SELECT Specialty, COUNT(DoctorID) AS TotalDoctors
-FROM Doctors
-GROUP BY Specialty 
-ORDER BY Specialty;
+SQL Code
+```
+SELECT DoctorID,COUNT(*) AS TotalRecords FROM MedicalRecords GROUP BY DoctorID;
 ```
 
 **Output:**
 
-<img width="823" height="763" alt="image" src="https://github.com/user-attachments/assets/076a6866-b545-474a-a225-ed70bdc4bd52" />
+<img width="642" height="627" alt="image" src="https://github.com/user-attachments/assets/c774b549-9f6c-4ae1-a0f0-bec3ff09e46e" />
 
 
 **Question 3**
 ---
-How many medical records were created in each month?
+**How many medical records are there for each patient?**
 
-Sample table:MedicalRecords Table
+**Sample table:** MedicalRecords Table
 
+<img width="1089" height="164" alt="image" src="https://github.com/user-attachments/assets/1f91a727-5ec6-4db7-aacf-bc515c8820ca" />
 
+**For example:**
 
-For example:
-
-Result
-Month       TotalRecords
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>PatientID   TotalRecords
 ----------  ------------
-2023-12     2
-2024-01     6
-2024-02     2
+4           4
+5           1
+6           1
+7           1
+8           1
+10          2</pre></td>
+</tr>
+</table>
 
-
-```sql
-SELECT 
-strftime('%Y-%m',Date) AS Month,
-COUNT(*) AS TotalRecords
-FROM MedicalRecords
-GROUP BY Month
-ORDER BY Month;
+SQL Code
+```
+SELECT PatientID,COUNT(*) AS TotalRecords FROM MedicalRecords GROUP BY PatientID;
 ```
 
 **Output:**
 
-<img width="846" height="540" alt="image" src="https://github.com/user-attachments/assets/a23cce64-d87d-4a8e-af15-3f91ea88d293" />
+<img width="662" height="652" alt="image" src="https://github.com/user-attachments/assets/b0302424-2421-40a7-963c-780cffb89610" />
 
 
 **Question 4**
 ---
-Write a SQL query to find  how many employees work in California?
+Write a SQL query to find the total amount of fruits with a unit type of 'LB'.
 
-Table: employee
+**Note:** Inventory attribute contains amount of fruits.
 
+**Table: fruits**
+
+<pre>
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+unit        TEXT
+inventory   INTEGER
+price       REAL
+</pre>
+
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>total
+----------
+225</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT SUM(inventory) AS total FROM fruits WHERE unit = 'LB';
+```
+
+**Output:**
+
+<img width="357" height="305" alt="image" src="https://github.com/user-attachments/assets/2fb77c2c-4a3b-4a3c-9f75-f0d8a7b16e22" />
+
+
+**Question 5**
+---
+Write a SQL query to find how many employees work in California?
+
+**Table: employee**
+
+<pre>
 name        type
 ----------  ----------
 id          INTEGER
@@ -142,79 +188,36 @@ name        TEXT
 age         INTEGER
 city        TEXT
 income      INTEGER
+</pre>
 
-```sql
-SELECT COUNT (*) AS employees_in_california
-FROM employee
-WHERE city = 'California';
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>employees_in_california
+-----------------------
+2</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT COUNT(*) AS employees_in_california FROM employee WHERE city = 'California';
 ```
 
 **Output:**
 
-<img width="815" height="405" alt="image" src="https://github.com/user-attachments/assets/9d93fe16-fe5a-472d-8660-874805b7222e" />
-
-
-**Question 5**
----
-Write a SQL query to find the maximum purchase amount.
-
-Sample table: orders
-
-ord_no      purch_amt   ord_date    customer_id  salesman_id
-
-----------  ----------  ----------  -----------  -----------
-
-70001       150.5       2012-10-05  3005         5002
-
-70009       270.65      2012-09-10  3001         5005
-
-70002       65.26       2012-10-05  3002         5001
-
-```sql
-SELECT MAX(purch_amt) AS MAXIMUM
-FROM orders;
-
-```
-
-**Output:**
-
-<img width="838" height="432" alt="image" src="https://github.com/user-attachments/assets/c7d6fe85-0841-4453-84ae-33c8895b3378" />
+<img width="642" height="307" alt="image" src="https://github.com/user-attachments/assets/93357b8e-b8ab-43fd-8d27-ef7e41bd8a4b" />
 
 
 **Question 6**
 ---
-Write a SQL query to find the minimum purchase amount.
+Write a SQL query to find the average length of email addresses (in characters):
 
-Sample table: orders
+**Table: customer**
 
-ord_no      purch_amt   ord_date    customer_id  salesman_id
-
-----------  ----------  ----------  -----------  -----------
-
-70001       150.5       2012-10-05  3005         5002
-
-70009       270.65      2012-09-10  3001         5005
-
-70002       65.26       2012-10-05  3002         5001
-
- -- Paste Question 6 here
-
-```sql
-SELECT MIN(purch_amt) AS MINIMUM
-FROM orders;
-```
-
-**Output:**
-
-<img width="827" height="418" alt="image" src="https://github.com/user-attachments/assets/8db5f13a-3f1d-497b-9017-72c40f925309" />
-
-
-**Question 7**
----
-Write a SQL query to find the customer with longest name?
-
-Table: customer
-
+<pre>
 name        type
 ----------  ----------
 id          INTEGER
@@ -222,77 +225,162 @@ name        TEXT
 city        TEXT
 email       TEXT
 phone       INTEGER
+</pre>
 
-```sql
-SELECT name, LENGTH(name) AS length
-FROM customer
-ORDER BY length DESC
-LIMIT 1;
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>avg_email_length
+----------------
+15.0</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT AVG(LENGTH(email)) AS avg_email_length FROM customer;
 ```
 
 **Output:**
 
-<img width="823" height="426" alt="image" src="https://github.com/user-attachments/assets/34aa3e00-a970-46c0-83aa-186a05b5baa5" />
+<img width="507" height="312" alt="image" src="https://github.com/user-attachments/assets/5c727a62-9a0f-4be8-8d16-933d43085d52" />
+
+
+**Question 7**
+---
+Write a SQL query to find the customer with longest name?
+
+**Table: customer**
+
+<pre>
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+city        TEXT
+email       TEXT
+phone       INTEGER
+</pre>
+
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>name          length
+------------  ----------
+Preeti Patel  12</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT name,LENGTH(name) AS length FROM customer ORDER BY LENGTH(name) DESC LIMIT 1;
+```
+
+**Output:**
+
+<img width="680" height="301" alt="image" src="https://github.com/user-attachments/assets/e01119a9-79b3-4d0c-a9bf-6772c9d1c5d4" />
 
 
 **Question 8**
 ---
-Write the SQL query to find how many patients have more than 3 medical records?.
+Which cities (addresses) in the "customer1" table have an average salary lesser than Rs. 15000?
 
-Sample table: MedicalRecords
+**Sample table: customer1**
 
-name        type
-----------  ----------
-RecordID    INTEGER
-PatientID   INTEGER
-DoctorID    INTEGER
-Date        DATE
-Diagnosis   TEXT
-Treatment   TEXT
-Medication  TEXT
+<img width="992" height="173" alt="image" src="https://github.com/user-attachments/assets/a0d6d5a7-bfed-4c31-8a09-68277e997d46" />
 
-```sql
-SELECT PatientID, COUNT(RecordID) AS TotalRecords
-FROM MedicalRecords
-GROUP BY PatientID
-HAVING COUNT(RecordID) > 3;
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>address     AVG(salary)
+----------  -----------
+Ahmedabad   2000.0
+Bhopal      8500.0
+Delhi       1500.0
+Hyderabad   4500.0
+Indore      10000.0
+Kota        2000.0
+Mumbai      6500.0</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT address,AVG(salary) FROM customer1 GROUP BY address HAVING AVG(salary) < 15000;
 ```
 
 **Output:**
 
-<img width="846" height="440" alt="image" src="https://github.com/user-attachments/assets/96487825-9b16-4ed8-b228-2193ecd2ecf1" />
+<img width="572" height="601" alt="image" src="https://github.com/user-attachments/assets/648024ab-c259-420f-a7c2-c46b59b45d37" />
 
 
 **Question 9**
 ---
-Write the SQL query that accomplishes the grouping of data by age, calculates the maximum income for each age group, and includes only those age groups where the maximum income is greater than 2,000,000.
+**Write the SQL query that achieves the grouping of data by age, calculates the minimum income for each age group, and includes only those age groups where the minimum income is less than 1,000,000.**
 
-```sql
-SELECT age,MAX(income)
-FROM employee
-GROUP BY age
-HAVING MAX(income) > 2000000;
+**Sample table: employee**
+
+<img width="1011" height="215" alt="image" src="https://github.com/user-attachments/assets/30864158-df11-4dc9-9c3b-fbc6ecfed22a" />
+
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>age         Income
+----------  ----------
+32          200000
+40          350000
+45          450000</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT age,MIN(income) AS Income FROM employee GROUP BY age HAVING MIN(income)<1000000;
 ```
 
 **Output:**
 
-<img width="816" height="452" alt="image" src="https://github.com/user-attachments/assets/b4009571-6468-431d-85eb-6bf5894a9003" />
+<img width="620" height="430" alt="image" src="https://github.com/user-attachments/assets/48fe9c19-769c-4771-a892-90c23fcd7e2a" />
 
 
 **Question 10**
 ---
-Write the SQL query that achieves the grouping of data by city, calculates the total income for each city, and includes only those cities where the total income sum is greater than 200,000.
+Write the SQL query that achieves the grouping of data by occupation, calculates the total work hours for each occupation, and excludes occupations where the total work hour sum is not greater than 20.
 
-```sql
-SELECT city, SUM(income) AS Income
-FROM employee
-GROUP BY city 
-HAVING SUM(income) > 200000;
+**Sample table: employee1**
+
+<img width="1031" height="203" alt="image" src="https://github.com/user-attachments/assets/b80cb805-5bd9-4ff1-8036-e307bcc23581" />
+
+**For example:**
+
+<table>
+<tr><th>Result</th></tr>
+<tr>
+<td><pre>occupation  SUM(workhour)
+----------  -------------
+Business    30
+Doctor      30
+Engineer    24
+Teacher     27</pre></td>
+</tr>
+</table>
+
+SQL Code
+```
+SELECT occupation,SUM(workhour) FROM employee1 GROUP BY occupation HAVING SUM(workhour) > 20;
 ```
 
 **Output:**
 
-![Output10](output.png)<img width="807" height="625" alt="image" src="https://github.com/user-attachments/assets/f0719a13-c24b-4298-98cf-7cdae1330abd" />
+<img width="620" height="456" alt="image" src="https://github.com/user-attachments/assets/7d733f7c-ed89-4dc3-854d-68850e3ad73c" />
 
 
 ## RESULT
